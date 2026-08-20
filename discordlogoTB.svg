@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512"
+     height="512">
+
+  <defs>
+
+    <!-- Glow rouge principal -->
+    <filter id="glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Glow du cadre -->
+    <filter id="glowSmall"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Ombre du badge -->
+    <filter id="shadow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%">
+      <feDropShadow
+        dx="0"
+        dy="4"
+        stdDeviation="5"
+        flood-color="#000000"
+        flood-opacity="0.65"/>
+    </filter>
+
+  </defs>
+
+
+  <!-- ===================================================== -->
+  <!-- FOND                                                   -->
+  <!-- ===================================================== -->
+
+  <rect
+    x="16"
+    y="16"
+    width="480"
+    height="480"
+    rx="96"
+    fill="#1a0a0a"
+    stroke="#ff0000"
+    stroke-width="4"
+    filter="url(#glowSmall)"
+  />
+
+
+  <!-- ===================================================== -->
+  <!-- BULLE DE DISCUSSION                                    -->
+  <!-- ===================================================== -->
+
+  <g filter="url(#glow)">
+
+    <!-- Contour de la bulle -->
+    <path
+      d="
+        M128 128
+        H384
+        C420 128 448 156 448 192
+        V288
+        C448 324 420 352 384 352
+        H256
+        L176 416
+        L192 352
+        H128
+        C92 352 64 324 64 288
+        V192
+        C64 156 92 128 128 128
+        Z
+      "
+      fill="none"
+      stroke="#ff2222"
+      stroke-width="12"
+      stroke-linejoin="round"
+    />
+
+    <!-- Ligne de message 1 -->
+    <rect
+      x="128"
+      y="192"
+      width="160"
+      height="16"
+      rx="8"
+      fill="#ff4444"
+    />
+
+    <!-- Ligne de message 2 -->
+    <rect
+      x="128"
+      y="224"
+      width="120"
+      height="16"
+      rx="8"
+      fill="#ff4444"
+    />
+
+    <!-- Ligne de message 3 -->
+    <rect
+      x="128"
+      y="256"
+      width="200"
+      height="16"
+      rx="8"
+      fill="#ff4444"
+    />
+
+  </g>
+
+
+  <!-- ===================================================== -->
+  <!-- BADGE STAFF — MARTEAUX CROISÉS                         -->
+  <!-- ===================================================== -->
+
+  <g transform="translate(365 365)" filter="url(#shadow)">
+
+    <!-- Cercle du badge -->
+    <circle
+      cx="50"
+      cy="50"
+      r="48"
+      fill="#ffffff"
+    />
+
+
+    <!-- ================================================= -->
+    <!-- MARTEAU DIAGONAL DESCENDANT GAUCHE -> DROITE      -->
+    <!-- ================================================= -->
+
+    <g transform="rotate(-45 50 50)">
+
+      <!-- Manche -->
+      <path
+        d="
+          M45 35
+          H55
+          V91
+          C55 94 53 96 50 96
+          C47 96 45 94 45 91
+          Z
+        "
+        fill="#5559ce"
+      />
+
+      <!-- Reflet du manche -->
+      <path
+        d="
+          M47 37
+          H50
+          V88
+          H47
+          Z
+        "
+        fill="#686de0"
+        opacity="0.75"
+      />
+
+      <!-- Tête du marteau -->
+      <path
+        d="
+          M20 13
+
+          C16 13 13 16 13 20
+
+          V30
+          C13 33 15 35 18 35
+
+          H34
+
+          L39 40
+
+          H61
+
+          L66 35
+
+          H82
+
+          C85 35 87 33 87 30
+
+          V20
+
+          C87 16 84 13 80 13
+
+          Z
+        "
+        fill="#666add"
+      />
+
+      <!-- Partie supérieure inclinée -->
+      <path
+        d="
+          M20 13
+          H80
+          C84 13 87 16 87 20
+          V23
+          H16
+          V20
+          C16 16 18 13 20 13
+          Z
+        "
+        fill="#7073e4"
+      />
+
+      <!-- Partie basse de la tête -->
+      <path
+        d="
+          M13 30
+          H34
+          L40 36
+          H60
+          L66 30
+          H87
+          V35
+          H66
+          L60 42
+          H40
+          L34 35
+          H13
+          Z
+        "
+        fill="#5d61d3"
+      />
+
+    </g>
+
+
+    <!-- ================================================= -->
+    <!-- MARTEAU DIAGONAL DESCENDANT DROITE -> GAUCHE      -->
+    <!-- ================================================= -->
+
+    <g transform="rotate(45 50 50)">
+
+      <!-- Manche -->
+      <path
+        d="
+          M45 35
+          H55
+          V91
+          C55 94 53 96 50 96
+          C47 96 45 94 45 91
+          Z
+        "
+        fill="#5055c8"
+      />
+
+      <!-- Reflet du manche -->
+      <path
+        d="
+          M47 37
+          H50
+          V88
+          H47
+          Z
+        "
+        fill="#6569db"
+        opacity="0.7"
+      />
+
+      <!-- Tête -->
+      <path
+        d="
+          M20 13
+
+          C16 13 13 16 13 20
+
+          V30
+          C13 33 15 35 18 35
+
+          H34
+
+          L39 40
+
+          H61
+
+          L66 35
+
+          H82
+
+          C85 35 87 33 87 30
+
+          V20
+
+          C87 16 84 13 80 13
+
+          Z
+        "
+        fill="#5f63d5"
+      />
+
+      <!-- Dessus éclairé -->
+      <path
+        d="
+          M20 13
+          H80
+          C84 13 87 16 87 20
+          V23
+          H16
+          V20
+          C16 16 18 13 20 13
+          Z
+        "
+        fill="#686cdf"
+      />
+
+      <!-- Bas de la tête -->
+      <path
+        d="
+          M13 30
+          H34
+          L40 36
+          H60
+          L66 30
+          H87
+          V35
+          H66
+          L60 42
+          H40
+          L34 35
+          H13
+          Z
+        "
+        fill="#5559ca"
+      />
+
+    </g>
+
+
+    <!-- ================================================= -->
+    <!-- PETIT ÉCLAIR CENTRAL                                -->
+    <!-- ================================================= -->
+
+    <path
+      d="
+        M44 42
+        L56 30
+        L53 44
+        L61 43
+        L47 58
+        L50 45
+        Z
+      "
+      fill="#7377e7"
+      opacity="0.45"
+    />
+
+  </g>
+
+</svg>
